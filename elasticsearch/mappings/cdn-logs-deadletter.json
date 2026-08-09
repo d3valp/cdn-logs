@@ -1,0 +1,21 @@
+{
+  "index_patterns": ["cdn-logs-deadletter-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp":  { "type": "date" },
+        "message":     {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 1024 } }
+        },
+        "tags":        { "type": "keyword" },
+        "log_source":  { "type": "keyword" },
+        "source_path": { "type": "keyword" }
+      }
+    }
+  }
+}

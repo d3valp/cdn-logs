@@ -1,0 +1,51 @@
+{
+  "index_patterns": ["cdn-logs-access-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp":     { "type": "date" },
+        "type":           { "type": "keyword" },
+        "client_ip":      { "type": "ip" },
+        "http_method":    { "type": "keyword" },
+        "request_path":   { "type": "keyword", "ignore_above": 512 },
+        "object":         { "type": "keyword" },
+        "http_version":   { "type": "keyword" },
+        "response_code":  { "type": "integer" },
+        "response_class": { "type": "keyword" },
+        "bytes":          { "type": "long" },
+        "referrer":       { "type": "keyword" },
+        "user_agent":     {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } }
+        },
+        "edge":           { "type": "keyword" },
+        "geoip": {
+          "properties": {
+            "ip":           { "type": "ip" },
+            "country_name": { "type": "keyword" },
+            "city_name":    { "type": "keyword" },
+            "region_name":  { "type": "keyword" },
+            "location":     { "type": "geo_point" }
+          }
+        },
+        "ua": {
+          "properties": {
+            "name":         { "type": "keyword" },
+            "os":           { "type": "keyword" },
+            "os_name":      { "type": "keyword" },
+            "os_major":     { "type": "keyword" },
+            "os_minor":     { "type": "keyword" },
+            "device":       { "type": "keyword" },
+            "major":        { "type": "keyword" },
+            "minor":        { "type": "keyword" },
+            "patch":        { "type": "keyword" }
+          }
+        }
+      }
+    }
+  }
+}

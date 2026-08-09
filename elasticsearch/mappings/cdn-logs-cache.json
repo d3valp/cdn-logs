@@ -1,0 +1,19 @@
+{
+  "index_patterns": ["cdn-logs-cache-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "type":       { "type": "keyword" },
+        "edge":       { "type": "keyword" },
+        "obj":        { "type": "keyword" },
+        "result":     { "type": "keyword" },
+        "age":        { "type": "integer" }
+      }
+    }
+  }
+}

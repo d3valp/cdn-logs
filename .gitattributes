@@ -1,0 +1,10 @@
+# Force LF regardless of the cloning machine's OS/git config. These scripts
+# get bind-mounted straight into Linux containers (apply.sh runs inside
+# es-setup via `sh /mappings/apply.sh`; seed.sh/create-data-views.sh are run
+# via bash) -- a CRLF checkout on Windows silently breaks them there.
+*.sh text eol=lf
+*.conf text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.md text eol=lf

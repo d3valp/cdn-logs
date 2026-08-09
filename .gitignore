@@ -1,0 +1,4 @@
+# Generator output — reproduced by scripts/seed.sh, not source.
+logs/*.log
+logs/*.csv
+!logs/.gitkeep
